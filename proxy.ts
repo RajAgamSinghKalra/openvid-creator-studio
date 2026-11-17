@@ -21,7 +21,7 @@ export default async function proxy(request: NextRequest) {
   if (!localOnly) {
     const supabaseResponse = await updateSession(request);
     supabaseResponse.cookies.getAll().forEach((cookie) => {
-      intlResponse.cookies.set(cookie.name, cookie.value);
+      intlResponse.cookies.set(cookie);
     });
   }
 
